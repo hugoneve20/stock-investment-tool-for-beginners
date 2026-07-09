@@ -159,12 +159,23 @@
             margin-bottom: 15px;
             border-left: 4px solid #000000;
             transition: all 0.3s;
-            cursor: pointer;
         }
 
         .stock-item:hover {
             background: #f0f0f0;
             transform: translateX(5px);
+        }
+
+        .stock-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .stock-info {
+            flex: 1;
         }
 
         .stock-ticker {
@@ -191,6 +202,51 @@
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-left: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-hl {
+            padding: 10px 15px;
+            background: #0066cc;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn-hl:hover {
+            background: #0052a3;
+            text-decoration: none;
+        }
+
+        .btn-details {
+            padding: 10px 15px;
+            background: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn-details:hover {
+            background: #f5f5f5;
         }
 
         .empty-state {
@@ -372,6 +428,25 @@
             margin-bottom: 15px;
         }
 
+        .modal-hl-link {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #0066cc;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .modal-hl-link:hover {
+            background: #0052a3;
+            text-decoration: none;
+        }
+
         @media (max-width: 768px) {
             header h1 {
                 font-size: 2.2em;
@@ -387,6 +462,10 @@
 
             .controls input {
                 min-width: 100%;
+            }
+
+            .stock-header {
+                flex-direction: column;
             }
 
             .modal-content {
@@ -559,24 +638,16 @@
                 }
                 return Math.round(score * 1.1);
             }
-
-            getAnalysisReasons(metric) {
-                const reasons = {
-                    growth: "Strong revenue and earnings growth indicate the company is expanding its market share and profitability potential.",
-                    profitability: "High profitability shows the company generates strong returns on its operations and shareholder equity.",
-                    balance_sheet: "Solid balance sheet with low debt means the company has financial stability and can weather market downturns.",
-                    cashflow: "Strong cash flow indicates the company generates real cash and can pay dividends or invest in growth.",
-                    valuation: "Low valuation relative to earnings means the stock is undervalued, offering upside potential.",
-                    momentum: "Positive price momentum suggests the stock has strong trading interest and bullish sentiment."
-                };
-                return reasons[metric] || "Strong fundamental indicator";
-            }
         }
 
         function getScoreBadge(score) {
             if (score >= 80) return '<span class="score-badge">Excellent</span>';
             if (score >= 60) return '<span class="score-badge">Good</span>';
             return null;
+        }
+
+        function getHLLink(ticker) {
+            return `https://www.hl.co.uk/shares/stock-research/${ticker}`;
         }
 
         function openModal(ticker, strategy) {
@@ -600,6 +671,7 @@
             }
 
             const metrics = analysis.metrics;
+            const hlLink = getHLLink(ticker);
             const detailsHTML = `
                 <div class="analysis-section">
                     <h3>Score: ${score}/100</h3>
@@ -638,6 +710,8 @@
                     <h3>Analysis</h3>
                     <p class="reason-text">This stock meets the criteria for ${strategy} investment based on its strong performance across key metrics. The analysis considers financial health, growth prospects, valuation metrics, and market momentum.</p>
                 </div>
+
+                <a href="${hlLink}" target="_blank" class="modal-hl-link">View on Hargreaves Lansdown</a>
             `;
 
             document.getElementById('modalDetails').innerHTML = detailsHTML;
@@ -659,10 +733,19 @@
             const badge = getScoreBadge(score);
             if (!badge) return '';
 
+            const hlLink = getHLLink(ticker);
             return `
-                <div class="stock-item" onclick="openModal('${ticker}', '${strategy}')">
-                    <div class="stock-ticker">${ticker}</div>
-                    <div class="stock-score">${score}/100 ${badge}</div>
+                <div class="stock-item">
+                    <div class="stock-header">
+                        <div class="stock-info">
+                            <div class="stock-ticker">${ticker}</div>
+                            <div class="stock-score">${score}/100 ${badge}</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn-details" onclick="openModal('${ticker}', '${strategy}')">Details</button>
+                            <a href="${hlLink}" target="_blank" class="btn-hl">Buy on HL</a>
+                        </div>
+                    </div>
                 </div>
             `;
         }
