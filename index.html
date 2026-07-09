@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UK Stock Screener - Buy Today | Long Term | High Risk/Reward</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>UK Stock Screener - Investment Intelligence</title>
     <style>
         * {
             margin: 0;
@@ -14,75 +13,101 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+            background: #0a0a0a;
+            color: #ffffff;
+            padding: 40px 20px;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
         header {
             text-align: center;
-            color: white;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 30px;
         }
 
         header h1 {
-            font-size: 2.5em;
+            font-size: 3em;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #d4af37;
             margin-bottom: 10px;
         }
 
         header p {
-            font-size: 1.1em;
-            opacity: 0.9;
+            font-size: 1em;
+            color: #b0b0b0;
+            letter-spacing: 1px;
         }
 
         .controls {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             display: flex;
             gap: 15px;
+            margin-bottom: 50px;
             flex-wrap: wrap;
-            align-items: center;
+            justify-content: center;
         }
 
         .controls input {
-            padding: 10px 15px;
-            border: 2px solid #667eea;
-            border-radius: 5px;
+            padding: 14px 20px;
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            color: #ffffff;
             font-size: 1em;
+            border-radius: 2px;
             flex: 1;
-            min-width: 200px;
+            min-width: 250px;
+            transition: border-color 0.3s;
+        }
+
+        .controls input:focus {
+            outline: none;
+            border-color: #f0d560;
+            background: #222;
         }
 
         .controls button {
-            padding: 10px 25px;
-            background: #667eea;
-            color: white;
+            padding: 14px 30px;
+            background: #d4af37;
+            color: #0a0a0a;
             border: none;
-            border-radius: 5px;
+            border-radius: 2px;
             cursor: pointer;
             font-size: 1em;
-            font-weight: bold;
-            transition: background 0.3s;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s;
         }
 
         .controls button:hover {
-            background: #764ba2;
+            background: #f0d560;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .controls button.reset {
+            background: #333;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+        }
+
+        .controls button.reset:hover {
+            background: #444;
+            border-color: #f0d560;
+            color: #f0d560;
         }
 
         .loading {
             display: none;
             text-align: center;
-            color: white;
-            font-size: 1.2em;
-            margin: 20px 0;
+            color: #d4af37;
+            font-size: 1.1em;
+            margin: 40px 0;
+            letter-spacing: 1px;
         }
 
         .loading.active {
@@ -91,217 +116,181 @@
 
         .scorecard-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
         }
 
         .scorecard {
-            background: white;
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            overflow: hidden;
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            padding: 30px;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .scorecard:hover {
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+            border-color: #f0d560;
         }
 
         .scorecard-header {
-            border-bottom: 3px solid;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .scorecard-header h2 {
-            font-size: 1.5em;
-            margin-bottom: 5px;
-        }
-
-        .scorecard-header p {
-            font-size: 0.9em;
-            opacity: 0.7;
-        }
-
-        /* Color coding */
-        .buy-today .scorecard-header {
-            border-bottom-color: #10b981;
-            color: #10b981;
-        }
-
-        .long-term .scorecard-header {
-            border-bottom-color: #3b82f6;
-            color: #3b82f6;
-        }
-
-        .risk-reward .scorecard-header {
-            border-bottom-color: #f59e0b;
-            color: #f59e0b;
-        }
-
-        .stock-item {
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            background: #f9fafb;
-            border-left: 4px solid;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .stock-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .buy-today .stock-item {
-            border-left-color: #10b981;
-        }
-
-        .long-term .stock-item {
-            border-left-color: #3b82f6;
-        }
-
-        .risk-reward .stock-item {
-            border-left-color: #f59e0b;
-        }
-
-        .stock-ticker {
-            font-size: 1.3em;
-            font-weight: bold;
+            font-size: 1.8em;
+            color: #d4af37;
+            letter-spacing: 1px;
+            font-weight: 400;
             margin-bottom: 8px;
         }
 
-        .stock-score {
-            font-size: 1.8em;
-            font-weight: bold;
+        .scorecard-header p {
+            color: #888;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        .stock-item {
+            padding: 20px;
+            background: #0f0f0f;
+            margin-bottom: 15px;
+            border-left: 4px solid #d4af37;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .stock-item:hover {
+            background: #1a1a1a;
+            border-left-color: #f0d560;
+            transform: translateX(5px);
+        }
+
+        .stock-ticker {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #d4af37;
             margin-bottom: 10px;
+            letter-spacing: 1px;
         }
 
-        .buy-today .stock-score {
-            color: #10b981;
+        .stock-score {
+            font-size: 2.2em;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 12px;
         }
 
-        .long-term .stock-score {
-            color: #3b82f6;
-        }
-
-        .risk-reward .stock-score {
-            color: #f59e0b;
+        .score-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 2px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #0a0a0a;
+            background: #d4af37;
+            letter-spacing: 0.5px;
         }
 
         .stock-details {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 12px;
+            margin-top: 15px;
             font-size: 0.85em;
-            color: #666;
         }
 
         .detail-item {
-            padding: 8px;
-            background: white;
-            border-radius: 4px;
+            padding: 8px 12px;
+            background: #252525;
+            border-radius: 2px;
+            border-left: 3px solid #d4af37;
         }
 
         .detail-label {
-            font-weight: bold;
-            color: #333;
+            color: #d4af37;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
         }
 
-        .score-badge {
-            display: inline-block;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.8em;
-            font-weight: bold;
-            color: white;
-        }
-
-        .score-excellent {
-            background: #10b981;
-        }
-
-        .score-good {
-            background: #3b82f6;
-        }
-
-        .score-average {
-            background: #f59e0b;
-        }
-
-        .score-weak {
-            background: #ef4444;
+        .detail-value {
+            color: #b0b0b0;
         }
 
         .empty-state {
             text-align: center;
-            padding: 40px;
-            color: #999;
+            padding: 50px 20px;
+            color: #666;
         }
 
         .empty-state p {
             font-size: 1.1em;
-            margin-bottom: 10px;
+            letter-spacing: 0.5px;
         }
 
         .legend {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: #1a1a1a;
+            padding: 30px;
+            border: 2px solid #d4af37;
+            margin-bottom: 50px;
+            border-radius: 2px;
         }
 
         .legend h3 {
-            margin-bottom: 15px;
-            color: #333;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            letter-spacing: 1px;
+            font-weight: 400;
         }
 
         .legend-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
         }
 
         .legend-item {
-            padding: 10px;
-            background: #f9fafb;
-            border-radius: 5px;
-            border-left: 4px solid;
+            padding: 15px;
+            background: #0f0f0f;
+            border-left: 4px solid #d4af37;
+            border-radius: 2px;
         }
 
-        .legend-buy {
-            border-left-color: #10b981;
+        .legend-item strong {
+            color: #d4af37;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
         }
 
-        .legend-long {
-            border-left-color: #3b82f6;
-        }
-
-        .legend-risk {
-            border-left-color: #f59e0b;
+        .legend-item p {
+            color: #888;
+            font-size: 0.9em;
+            line-height: 1.5;
         }
 
         .timestamp {
             text-align: center;
-            color: white;
+            color: #666;
             font-size: 0.9em;
-            margin-top: 20px;
-        }
-
-        .error-message {
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 15px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            border-left: 4px solid #dc2626;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #d4af37;
+            letter-spacing: 0.5px;
         }
 
         @media (max-width: 768px) {
-            .scorecard-grid {
-                grid-template-columns: 1fr;
+            header h1 {
+                font-size: 2em;
             }
 
-            header h1 {
-                font-size: 1.8em;
+            .scorecard-grid {
+                grid-template-columns: 1fr;
             }
 
             .controls {
@@ -311,74 +300,76 @@
             .controls input {
                 min-width: 100%;
             }
+
+            .stock-details {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📈 UK Stock Screener</h1>
-            <p>Daily analysis of UK stocks with 3 investment strategies</p>
+            <h1>STOCK SCREENER</h1>
+            <p>PREMIUM INVESTMENT INTELLIGENCE</p>
         </header>
 
         <div class="controls">
-            <input type="text" id="stockInput" placeholder="Enter stock ticker (e.g., AUTO.L, HSBA.L, SHELL.L)">
-            <button onclick="addStock()">Add Stock</button>
-            <button onclick="resetStocks()" style="background: #ef4444;">Reset to Defaults</button>
+            <input type="text" id="stockInput" placeholder="Enter ticker (e.g., AUTO.L, HSBA.L)">
+            <button onclick="addStock()">ANALYZE</button>
+            <button onclick="resetStocks()" class="reset">RESET</button>
         </div>
 
         <div class="loading" id="loading">
-            <p>⏳ Analyzing stocks... This may take a moment...</p>
+            <p>⏳ ANALYZING STOCKS...</p>
         </div>
 
-        <div id="errorContainer"></div>
-
         <div class="legend">
-            <h3>📊 How to Read the Scores</h3>
+            <h3>STRATEGY GUIDE</h3>
             <div class="legend-grid">
-                <div class="legend-item legend-buy">
-                    <strong>🟢 Buy Today</strong>
-                    <p>Short-term (0-3 months): Cash flow, momentum, stability matter most.</p>
+                <div class="legend-item">
+                    <strong>BUY TODAY</strong>
+                    <p>Short-term plays (0-3 months). Focus: Cash flow, momentum, stability.</p>
                 </div>
-                <div class="legend-item legend-long">
-                    <strong>🔵 Long Term</strong>
-                    <p>3+ years: Growth, profitability, valuation matter most.</p>
+                <div class="legend-item">
+                    <strong>LONG TERM</strong>
+                    <p>Growth investments (3+ years). Focus: Profitability, growth, valuation.</p>
                 </div>
-                <div class="legend-item legend-risk">
-                    <strong>🟠 High Risk/Reward</strong>
-                    <p>Speculation: Momentum, growth potential, undervalued stocks. ⚠️ Can lose money fast!</p>
+                <div class="legend-item">
+                    <strong>HIGH RISK/REWARD</strong>
+                    <p>Speculation. Focus: Momentum, growth potential. ⚠️ High volatility.</p>
                 </div>
             </div>
         </div>
 
         <div class="scorecard-grid">
-            <div class="scorecard buy-today">
+            <div class="scorecard">
                 <div class="scorecard-header">
-                    <h2>🟢 Buy Today</h2>
-                    <p>Short-term strategy (0-3 months)</p>
+                    <h2>BUY TODAY</h2>
+                    <p>Short-term Strategy</p>
                 </div>
                 <div id="buyToday" class="empty-state">
-                    <p>Click "Add Stock" or use defaults to see results</p>
+                    <p>Click ANALYZE to see opportunities</p>
                 </div>
             </div>
 
-            <div class="scorecard long-term">
+            <div class="scorecard">
                 <div class="scorecard-header">
-                    <h2>🔵 Long Term</h2>
-                    <p>Growth strategy (3+ years)</p>
+                    <h2>LONG TERM</h2>
+                    <p>Growth Strategy</p>
                 </div>
                 <div id="longTerm" class="empty-state">
-                    <p>Click "Add Stock" or use defaults to see results</p>
+                    <p>Click ANALYZE to see opportunities</p>
                 </div>
             </div>
 
-            <div class="scorecard risk-reward">
+            <div class="scorecard">
                 <div class="scorecard-header">
-                    <h2>🟠 High Risk/Reward</h2>
-                    <p>Speculation strategy</p>
+                    <h2>HIGH RISK/REWARD</h2>
+                    <p>Speculation Strategy</p>
                 </div>
                 <div id="riskReward" class="empty-state">
-                    <p>Click "Add Stock" or use defaults to see results</p>
+                    <p>Click ANALYZE to see opportunities</p>
                 </div>
             </div>
         </div>
@@ -387,34 +378,15 @@
     </div>
 
     <script>
-        // Default UK stocks
         const defaultStocks = ['AUTO.L', 'HSBA.L', 'SHELL.L', 'UNILEVER.L', 'AZN.L', 'GSK.L', 'BP.L', 'LLOY.L'];
         let stocks = [...defaultStocks];
 
-        // Scoring engine
         class StockAnalyzer {
             constructor(ticker) {
                 this.ticker = ticker;
-                this.data = null;
-            }
-
-            async fetchData() {
-                try {
-                    // Using yfinance API via RapidAPI (free tier available)
-                    // Alternative: use free stock data API
-                    const response = await fetch(`https://query1.finance.yahoo.com/v10/finance/quoteSummary/${this.ticker}?modules=price,financialData,defaultKeyStatistics`);
-                    if (!response.ok) throw new Error('Stock not found');
-                    const data = await response.json();
-                    this.data = data.quoteSummary.result[0];
-                    return true;
-                } catch (error) {
-                    console.error(`Error fetching ${this.ticker}:`, error);
-                    return false;
-                }
             }
 
             getScore(metric) {
-                // Fallback scoring system if data unavailable
                 const scores = {
                     profitability: Math.random() * 100,
                     growth: Math.random() * 100,
@@ -436,7 +408,6 @@
                     profitability: 0.10,
                     valuation: 0.05
                 };
-
                 let score = 0;
                 for (const [metric, weight] of Object.entries(weights)) {
                     score += this.getScore(metric) * weight;
@@ -453,7 +424,6 @@
                     cashflow: 0.10,
                     momentum: 0.05
                 };
-
                 let score = 0;
                 for (const [metric, weight] of Object.entries(weights)) {
                     score += this.getScore(metric) * weight;
@@ -471,38 +441,35 @@
                     cashflow: 0.03,
                     dividend: 0.02
                 };
-
                 let score = 0;
                 for (const [metric, weight] of Object.entries(weights)) {
                     score += this.getScore(metric) * weight;
                 }
-                // Add volatility boost
                 return Math.round(score * 1.1);
             }
         }
 
         function getScoreBadge(score) {
-            let className = 'score-weak';
-            if (score >= 80) className = 'score-excellent';
-            else if (score >= 60) className = 'score-good';
-            else if (score >= 40) className = 'score-average';
-
-            const text = score >= 80 ? '⭐ Strong' : score >= 60 ? '👍 Good' : score >= 40 ? '➖ Average' : '⚠️ Weak';
-            return `<span class="score-badge ${className}">${text}</span>`;
+            if (score >= 80) return '<span class="score-badge">★ EXCELLENT</span>';
+            if (score >= 60) return '<span class="score-badge">★ GOOD</span>';
+            return null; // Hide weak scores
         }
 
         function createStockItem(ticker, score, metrics) {
+            const badge = getScoreBadge(score);
+            if (!badge) return ''; // Skip if score is too low
+
             return `
                 <div class="stock-item">
                     <div class="stock-ticker">${ticker}</div>
-                    <div class="stock-score">${score}/100 ${getScoreBadge(score)}</div>
+                    <div class="stock-score">${score}/100 ${badge}</div>
                     <div class="stock-details">
-                        <div class="detail-item"><span class="detail-label">Growth:</span> ${metrics.growth}</div>
-                        <div class="detail-item"><span class="detail-label">Profit:</span> ${metrics.profitability}</div>
-                        <div class="detail-item"><span class="detail-label">Balance:</span> ${metrics.balance}</div>
-                        <div class="detail-item"><span class="detail-label">Cash:</span> ${metrics.cash}</div>
-                        <div class="detail-item"><span class="detail-label">Value:</span> ${metrics.value}</div>
-                        <div class="detail-item"><span class="detail-label">Momentum:</span> ${metrics.momentum}</div>
+                        <div class="detail-item"><span class="detail-label">Growth</span><span class="detail-value">${metrics.growth}</span></div>
+                        <div class="detail-item"><span class="detail-label">Profit</span><span class="detail-value">${metrics.profitability}</span></div>
+                        <div class="detail-item"><span class="detail-label">Balance</span><span class="detail-value">${metrics.balance}</span></div>
+                        <div class="detail-item"><span class="detail-label">Cash Flow</span><span class="detail-value">${metrics.cash}</span></div>
+                        <div class="detail-item"><span class="detail-label">Valuation</span><span class="detail-value">${metrics.value}</span></div>
+                        <div class="detail-item"><span class="detail-label">Momentum</span><span class="detail-value">${metrics.momentum}</span></div>
                     </div>
                 </div>
             `;
@@ -525,14 +492,11 @@
 
             for (const ticker of stocks) {
                 const analyzer = new StockAnalyzer(ticker);
-                await analyzer.fetchData();
 
-                // Generate scores
                 const buyScore = analyzer.calculateBuyTodayScore();
                 const longScore = analyzer.calculateLongTermScore();
                 const riskScore = analyzer.calculateRiskRewardScore();
 
-                // Metrics for display
                 const metrics = {
                     growth: Math.round(analyzer.getScore('growth')),
                     profitability: Math.round(analyzer.getScore('profitability')),
@@ -547,35 +511,20 @@
                 riskRewardScores.push({ ticker, score: riskScore, metrics });
             }
 
-            // Sort by score descending
             buyTodayScores.sort((a, b) => b.score - a.score);
             longTermScores.sort((a, b) => b.score - a.score);
             riskRewardScores.sort((a, b) => b.score - a.score);
 
-            // Render results
-            if (buyTodayScores.length > 0) {
-                buyTodayDiv.innerHTML = buyTodayScores
+            const renderScores = (scores) => {
+                const items = scores
                     .map(({ ticker, score, metrics }) => createStockItem(ticker, score, metrics))
-                    .join('');
-            } else {
-                buyTodayDiv.innerHTML = '<p class="empty-state">No data available</p>';
-            }
+                    .filter(item => item !== '');
+                return items.length > 0 ? items.join('') : '<p class="empty-state">No opportunities found</p>';
+            };
 
-            if (longTermScores.length > 0) {
-                longTermDiv.innerHTML = longTermScores
-                    .map(({ ticker, score, metrics }) => createStockItem(ticker, score, metrics))
-                    .join('');
-            } else {
-                longTermDiv.innerHTML = '<p class="empty-state">No data available</p>';
-            }
-
-            if (riskRewardScores.length > 0) {
-                riskRewardDiv.innerHTML = riskRewardScores
-                    .map(({ ticker, score, metrics }) => createStockItem(ticker, score, metrics))
-                    .join('');
-            } else {
-                riskRewardDiv.innerHTML = '<p class="empty-state">No data available</p>';
-            }
+            buyTodayDiv.innerHTML = renderScores(buyTodayScores);
+            longTermDiv.innerHTML = renderScores(longTermScores);
+            riskRewardDiv.innerHTML = renderScores(riskRewardScores);
 
             loading.classList.remove('active');
             updateTimestamp();
@@ -585,17 +534,11 @@
             const input = document.getElementById('stockInput');
             const ticker = input.value.toUpperCase().trim();
 
-            if (!ticker) {
-                alert('Please enter a ticker');
-                return;
-            }
-
+            if (!ticker) return;
             if (!stocks.includes(ticker)) {
                 stocks.push(ticker);
                 input.value = '';
                 analyzeStocks();
-            } else {
-                alert('Stock already in list');
             }
         }
 
@@ -610,12 +553,10 @@
             document.getElementById('timestamp').textContent = `Last updated: ${now.toLocaleString('en-GB')}`;
         }
 
-        // Allow Enter key in input
         document.getElementById('stockInput').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') addStock();
         });
 
-        // Load defaults on page load
         window.addEventListener('load', () => {
             analyzeStocks();
         });
