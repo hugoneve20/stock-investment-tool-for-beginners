@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+config.toml
+data/*.db
+data/reports/
+.venv/

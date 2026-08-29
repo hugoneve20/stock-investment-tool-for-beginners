@@ -1,0 +1,79 @@
+# Copy to config.toml and edit. Secrets never go in here — they come from the
+# environment (see .env.example).
+
+[general]
+region        = "GB"          # GB | US | DE | AU
+currency      = "GBP"
+top_n         = 3             # how many products the digest tells you to order
+trend_limit   = 40            # trending terms pulled per day
+lookback_days = 30            # sold-listing window
+cooldown_days = 14            # don't re-suggest the same product for this long
+db_path       = "data/scout.db"
+report_dir    = "data/reports"
+
+[sources]
+# "fixture" runs offline with sample data — good for testing the whole pipeline.
+# Switch each one to a live adapter once you have that API's credentials.
+trend    = "fixture"          # fixture | tiktok
+demand   = "fixture"          # fixture | ebay | depop
+supplier = "fixture"          # fixture | aliexpress
+# depop_csv = "data/depop.csv"
+
+[trends]
+# Used when TikTok discovery is unavailable, and honestly a good idea anyway:
+# you know your niche better than a trending list does.
+seed_terms = [
+  "mini waffle maker",
+  "led strip lights",
+  "sunset projector lamp",
+]
+
+[fees]
+# These decide whether anything ever clears 50%. Get them right for YOUR
+# account or the whole pipeline is fiction. Defaults are typical eBay UK.
+marketplace_fee_pct  = 0.128   # eBay UK final value fee incl. the fixed portion
+payment_fee_pct      = 0.029
+payment_fee_flat     = 0.30
+packaging_cost       = 0.45
+outbound_shipping    = 2.95    # what it costs YOU to post one unit
+ad_cost_pct          = 0.05    # promoted listings / paid social
+returns_allowance_pct = 0.03   # expected refunds and losses
+vat_pct              = 0.0     # set 0.20 if VAT registered
+
+[thresholds]
+min_margin_pct       = 0.50    # the 50%+ margin gate
+min_sold_30d         = 15      # demand proof floor
+min_sell_through     = 0.25    # sold / (sold + active) — filters saturated niches
+min_unit_profit      = 4.00
+max_ship_days        = 21
+min_supplier_rating  = 4.4
+min_supplier_orders  = 50
+
+[weights]
+# Relative pull of each factor in the 0-100 score. Normalised automatically.
+margin       = 0.30
+demand       = 0.25
+trend        = 0.20
+sell_through = 0.15
+supply       = 0.10
+
+[aliases]
+# Map a hashtag to what the thing is actually called on a marketplace.
+# Left side is the normalised hashtag, right side is the search query.
+"cloudslippers" = "pillow slides"
+"heatlesscurler" = "heatless curling rod"
+
+[blocklist]
+# Extra terms to never source, on top of the built-in brand/regulated list.
+terms = ["crystal", "essential oil"]
+
+[notify.email]
+enabled   = false
+smtp_host = "smtp.gmail.com"
+smtp_port = 587
+from      = "you@example.com"
+to        = ["you@example.com"]
+
+[notify.webhook]
+enabled = false
+# url = "https://hooks.slack.com/services/..."

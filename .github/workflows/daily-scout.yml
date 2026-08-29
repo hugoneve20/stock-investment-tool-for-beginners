@@ -1,0 +1,57 @@
+name: Daily product scout
+
+on:
+  schedule:
+    # 06:30 UTC daily. GitHub's scheduler can lag under load; this is fine for
+    # a morning digest but do not rely on the exact minute.
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # to commit the history database back
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run the scout
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
+          ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
+          ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+          TIKTOK_RESEARCH_TOKEN: ${{ secrets.TIKTOK_RESEARCH_TOKEN }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SCOUT_WEBHOOK_URL: ${{ secrets.SCOUT_WEBHOOK_URL }}
+        run: |
+          cp -n config.example.toml config.toml || true
+          python -m scout run
+
+      - name: Publish the digest to the job summary
+        if: always()
+        run: |
+          latest=$(ls -1t data/reports/*.md 2>/dev/null | head -1)
+          if [ -n "$latest" ]; then cat "$latest" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload the digest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scout-report
+          path: data/reports/
+          if-no-files-found: ignore
+
+      - name: Persist trend history
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f data/scout.db
+          git diff --staged --quiet || git commit -m "chore: update scout history [skip ci]"
+          git push
