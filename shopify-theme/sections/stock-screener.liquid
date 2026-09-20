@@ -1,0 +1,156 @@
+<script src="{{ 'stock-screener.js' | asset_url }}" defer="defer"></script>
+
+<div class="section" id="screener-{{ section.id }}">
+  <div class="page-width">
+    <div
+      data-screener
+      data-section-id="{{ section.id }}"
+      data-default-tickers="{{ section.settings.default_tickers | escape }}"
+      data-broker-url="{{ section.settings.broker_url }}"
+      data-broker-name="{{ section.settings.broker_name | escape }}"
+      data-min-score="{{ section.settings.min_score }}"
+      data-max-results="{{ section.settings.max_results }}">
+
+      <div class="screener__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2>{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <div class="rte">{{ section.settings.subheading }}</div>
+        {%- endif -%}
+      </div>
+
+      <form class="screener__controls" data-screener-form>
+        <label class="visually-hidden" for="ScreenerInput-{{ section.id }}">Ticker</label>
+        <input
+          id="ScreenerInput-{{ section.id }}"
+          type="text"
+          data-screener-input
+          placeholder="{{ section.settings.input_placeholder | escape }}"
+          autocomplete="off"
+          spellcheck="false">
+        <button type="submit" class="btn">Add ticker</button>
+        <button type="button" class="btn btn--secondary" data-screener-reset>Reset</button>
+      </form>
+
+      <p class="screener__hint">{{ section.settings.input_hint }}</p>
+      <p class="screener__error" data-screener-error role="status"></p>
+
+      <div class="screener__tickers" data-screener-tickers></div>
+
+      <div class="scorecard-grid">
+        <div class="scorecard">
+          <div class="scorecard__header">
+            <h3>{{ section.settings.buy_title }}</h3>
+            <p>{{ section.settings.buy_subtitle }}</p>
+          </div>
+          <div data-screener-list="buy"></div>
+        </div>
+
+        <div class="scorecard">
+          <div class="scorecard__header">
+            <h3>{{ section.settings.long_title }}</h3>
+            <p>{{ section.settings.long_subtitle }}</p>
+          </div>
+          <div data-screener-list="long"></div>
+        </div>
+
+        <div class="scorecard">
+          <div class="scorecard__header">
+            <h3>{{ section.settings.risk_title }}</h3>
+            <p>{{ section.settings.risk_subtitle }}</p>
+          </div>
+          <div data-screener-list="risk"></div>
+        </div>
+      </div>
+
+      <p class="screener__timestamp" data-screener-timestamp></p>
+
+      {%- if section.settings.disclaimer != blank -%}
+        <div class="screener__disclaimer">{{ section.settings.disclaimer }}</div>
+      {%- endif -%}
+
+      <div class="modal" data-screener-modal role="dialog" aria-modal="true">
+        <div class="modal__content">
+          <button type="button" class="modal__close" data-screener-close aria-label="Close">&times;</button>
+          <div data-screener-modal-body></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Stock screener",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Investment intelligence" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Screen UK shares in three strategies" },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>Add a ticker and see how it ranks for a short-term trade, a long-term hold, or a high risk / high reward position.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "default_tickers",
+      "label": "Default tickers",
+      "info": "Comma separated, e.g. AZN.L, HSBA.L",
+      "default": "AUTO.L, HSBA.L, SHEL.L, ULVR.L, AZN.L, GSK.L, BP.L, LLOY.L"
+    },
+    { "type": "text", "id": "input_placeholder", "label": "Input placeholder", "default": "Enter a ticker, e.g. AZN.L" },
+    {
+      "type": "text",
+      "id": "input_hint",
+      "label": "Input hint",
+      "default": "London-listed tickers end in .L — your list is saved in this browser."
+    },
+    {
+      "type": "range",
+      "id": "min_score",
+      "label": "Minimum score to display",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "max_results",
+      "label": "Maximum results per scorecard",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    { "type": "header", "content": "Scorecards" },
+    { "type": "text", "id": "buy_title", "label": "Scorecard 1 title", "default": "Buy Today" },
+    { "type": "text", "id": "buy_subtitle", "label": "Scorecard 1 subtitle", "default": "Short-term · 0-3 months" },
+    { "type": "text", "id": "long_title", "label": "Scorecard 2 title", "default": "Long Term" },
+    { "type": "text", "id": "long_subtitle", "label": "Scorecard 2 subtitle", "default": "Growth · 3+ years" },
+    { "type": "text", "id": "risk_title", "label": "Scorecard 3 title", "default": "High Risk / Reward" },
+    { "type": "text", "id": "risk_subtitle", "label": "Scorecard 3 subtitle", "default": "Speculation · high volatility" },
+    { "type": "header", "content": "Broker link" },
+    {
+      "type": "text",
+      "id": "broker_url",
+      "label": "Research link prefix",
+      "info": "The ticker is appended to this URL.",
+      "default": "https://www.hl.co.uk/shares/stock-research/"
+    },
+    { "type": "text", "id": "broker_name", "label": "Broker name", "default": "Hargreaves Lansdown" },
+    { "type": "header", "content": "Compliance" },
+    {
+      "type": "richtext",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "<p>Scores shown are illustrative sample data generated in your browser to demonstrate how the screener ranks shares. They are not live market data and are not a recommendation to buy or sell. Capital at risk.</p>"
+    }
+  ],
+  "presets": [{ "name": "Stock screener" }]
+}
+{% endschema %}

@@ -36,5 +36,12 @@ A daily stock analysis tool for UK investors. Get ranked scorecards for:
 - **40-59**: Average ➖
 - **0-39**: Weak ⚠️
 
+
+## Shopify store
+A complete, uploadable Shopify theme lives in `shopify-theme/`, packaged at
+`dist/investment-intelligence-theme.zip` — upload it under **Online Store → Themes →
+Add theme → Upload zip file**. Products import from `shopify-import/products.csv`.
+Full step-by-step instructions: [SHOPIFY.md](SHOPIFY.md).
+
 ## Disclaimer
 ⚠️ This is for educational purposes only. Not financial advice. Always do your own research and consult a financial advisor before investing.

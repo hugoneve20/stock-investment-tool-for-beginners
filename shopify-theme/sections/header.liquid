@@ -1,0 +1,55 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" href="{{ routes.root_url }}">
+      {%- if section.settings.logo != blank -%}
+        {%- assign logo_alt = shop.name | escape -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: logo_alt, widths: '200, 400' }}
+      {%- else -%}
+        {{ shop.name }}
+      {%- endif -%}
+    </a>
+
+    <div class="header__actions">
+      <button
+        class="header__toggle"
+        type="button"
+        data-nav-toggle
+        aria-controls="HeaderNav"
+        aria-expanded="false">
+        Menu
+      </button>
+
+      {%- if section.settings.show_search -%}
+        <a class="header__cart" href="{{ routes.search_url }}">Search</a>
+      {%- endif -%}
+
+      <a class="header__cart" href="{{ routes.cart_url }}">
+        Cart ({{ cart.item_count }})
+      </a>
+    </div>
+
+    <nav class="header__nav" id="HeaderNav" role="navigation">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+      {%- if shop.customer_accounts_enabled -%}
+        {%- if customer -%}
+          <a href="{{ routes.account_url }}">Account</a>
+        {%- else -%}
+          <a href="{{ routes.account_login_url }}">Log in</a>
+        {%- endif -%}
+      {%- endif -%}
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search link", "default": true }
+  ]
+}
+{% endschema %}

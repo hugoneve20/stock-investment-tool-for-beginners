@@ -1,0 +1,61 @@
+{%- assign collection = collections[section.settings.collection] -%}
+<div class="section">
+  <div class="page-width">
+    <div class="text-center">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+
+    {%- if collection.products_count > 0 -%}
+      <ul class="product-grid">
+        {%- for product in collection.products limit: section.settings.products_to_show -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.show_view_all -%}
+        <p class="text-center" style="margin-top:32px;">
+          <a class="btn btn--secondary" href="{{ collection.url }}">View all</a>
+        </p>
+      {%- endif -%}
+    {%- else -%}
+      <ul class="product-grid">
+        {%- for i in (1..section.settings.products_to_show) -%}
+          <li class="card">
+            <div class="card__media"><span class="card__placeholder">Product {{ i }}</span></div>
+            <div class="card__body">
+              <h3 class="card__title">Your product title</h3>
+              <span class="price">{{ 2900 | money }}</span>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <p class="text-center screener__empty" style="margin-top:20px;">
+        Choose a collection in the theme editor to show real products here.
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Guides, courses and toolkits" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'view all' button", "default": true }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

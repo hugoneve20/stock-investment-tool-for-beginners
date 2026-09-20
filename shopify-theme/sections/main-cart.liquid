@@ -1,0 +1,78 @@
+<div class="section">
+  <div class="page-width">
+    <h1>Your cart</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <p class="screener__empty">Your cart is empty.</p>
+      <p><a class="btn" href="{{ routes.all_products_collection_url }}">Continue shopping</a></p>
+    {%- else -%}
+      {%- form 'cart', cart -%}
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th colspan="2">Product</th>
+              <th>Quantity</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr>
+                <td>
+                  {%- if item.image -%}
+                    {%- assign item_alt = item.title | escape -%}
+                    {{ item.image | image_url: width: 150 | image_tag: alt: item_alt, loading: 'lazy' }}
+                  {%- endif -%}
+                </td>
+                <td>
+                  <a href="{{ item.url }}"><strong>{{ item.product.title }}</strong></a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div class="card__vendor">{{ item.variant.title }}</div>
+                  {%- endunless -%}
+                  <div>{{ item.original_price | money }}</div>
+                </td>
+                <td>
+                  <label class="visually-hidden" for="Quantity-{{ forloop.index }}">Quantity</label>
+                  <input
+                    id="Quantity-{{ forloop.index }}"
+                    class="cart-quantity"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    data-cart-quantity>
+                  <div><a href="{{ item.url_to_remove }}">Remove</a></div>
+                </td>
+                <td>{{ item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        {%- if settings.show_cart_note -%}
+          <div class="field">
+            <label for="CartNote">Order note</label>
+            <textarea id="CartNote" name="note" rows="3">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+
+        <div class="cart__footer">
+          <div class="cart__totals">
+            <div class="cart__total-row">
+              <span>Subtotal</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            <p class="card__vendor">Taxes and shipping calculated at checkout.</p>
+            <button type="submit" name="update" class="btn btn--secondary btn--full">Update cart</button>
+            <br>
+            <button type="submit" name="checkout" class="btn btn--full">Check out</button>
+          </div>
+        </div>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

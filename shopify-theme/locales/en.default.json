@@ -1,0 +1,44 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close"
+  },
+  "general": {
+    "pagination": {
+      "page": "Page {{ page }}",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "search": {
+      "placeholder": "Search products and guides",
+      "submit": "Search"
+    },
+    "newsletter": {
+      "submit": "Subscribe",
+      "success": "Thanks — you're on the list."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "quantity": "Quantity"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "empty": "Your cart is empty.",
+      "subtotal": "Subtotal",
+      "checkout": "Check out",
+      "update": "Update cart",
+      "remove": "Remove",
+      "note": "Order note"
+    }
+  },
+  "customer": {
+    "login": { "title": "Log in" },
+    "register": { "title": "Create an account" },
+    "account": { "title": "Your account", "logout": "Log out" }
+  }
+}

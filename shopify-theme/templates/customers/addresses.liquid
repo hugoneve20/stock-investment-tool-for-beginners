@@ -1,0 +1,50 @@
+<div class="section">
+  <div class="page-width">
+    <div class="article__body">
+      <h1>Your addresses</h1>
+
+      {%- for address in customer.addresses -%}
+        <div class="article-card">
+          {{ address | format_address }}
+          {%- form 'customer_address', address -%}
+            <button type="submit" name="_method" value="delete" class="btn btn--secondary btn--small">Delete</button>
+          {%- endform -%}
+        </div>
+      {%- else -%}
+        <p class="screener__empty">No addresses saved yet.</p>
+      {%- endfor -%}
+
+      <h2>Add a new address</h2>
+      {%- form 'customer_address', customer.new_address -%}
+        {{ form.errors | default_errors }}
+        <div class="field">
+          <label for="AddressFirstName">First name</label>
+          <input id="AddressFirstName" type="text" name="address[first_name]">
+        </div>
+        <div class="field">
+          <label for="AddressLastName">Last name</label>
+          <input id="AddressLastName" type="text" name="address[last_name]">
+        </div>
+        <div class="field">
+          <label for="AddressLine1">Address</label>
+          <input id="AddressLine1" type="text" name="address[address1]">
+        </div>
+        <div class="field">
+          <label for="AddressCity">City</label>
+          <input id="AddressCity" type="text" name="address[city]">
+        </div>
+        <div class="field">
+          <label for="AddressZip">Postcode</label>
+          <input id="AddressZip" type="text" name="address[zip]">
+        </div>
+        <div class="field">
+          <label for="AddressCountry">Country</label>
+          <select id="AddressCountry" name="address[country]">{{ country_option_tags }}</select>
+        </div>
+        <button type="submit" class="btn">Save address</button>
+      {%- endform -%}
+
+      <p><a href="{{ routes.account_url }}">&larr; Back to account</a></p>
+    </div>
+  </div>
+</div>

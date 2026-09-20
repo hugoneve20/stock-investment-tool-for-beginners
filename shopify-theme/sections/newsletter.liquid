@@ -1,0 +1,49 @@
+<div class="section" style="background: {{ section.settings.background }}; color: {{ section.settings.text_color }};">
+  <div class="page-width newsletter">
+    <h2>{{ section.settings.heading }}</h2>
+    {%- if section.settings.subheading != blank -%}
+      <p>{{ section.settings.subheading }}</p>
+    {%- endif -%}
+
+    {%- form 'customer' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p><strong>Thanks — you're on the list.</strong></p>
+      {%- else -%}
+        <div class="newsletter__form">
+          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">Email</label>
+          <input
+            id="NewsletterEmail-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required>
+          <button type="submit" class="btn">{{ section.settings.button_label }}</button>
+        </div>
+        {%- if form.errors -%}
+          <p class="screener__error">{{ form.errors.translated_fields.email }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Monday briefing" },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "One email a week: what moved, what it means, and one company explained simply."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#f9f9f9" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#000000" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

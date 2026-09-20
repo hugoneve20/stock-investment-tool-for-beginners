@@ -1,0 +1,26 @@
+{%- liquid
+  assign heading_font = settings.heading_font
+  assign heading_font_bold = heading_font | font_modify: 'weight', 'bold'
+  assign body_font = settings.body_font
+  assign body_font_bold = body_font | font_modify: 'weight', 'bold'
+  assign body_font_italic = body_font | font_modify: 'style', 'italic'
+-%}
+{{ heading_font | font_face: font_display: 'swap' }}
+{{ heading_font_bold | font_face: font_display: 'swap' }}
+{{ body_font | font_face: font_display: 'swap' }}
+{{ body_font_bold | font_face: font_display: 'swap' }}
+{{ body_font_italic | font_face: font_display: 'swap' }}
+
+:root {
+  --color-background: {{ settings.color_background }};
+  --color-text: {{ settings.color_text }};
+  --color-muted: {{ settings.color_muted }};
+  --color-accent: {{ settings.color_accent }};
+  --color-surface: {{ settings.color_surface }};
+  --color-border: {{ settings.color_border }};
+  --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+  --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+  --font-size-base: {{ settings.base_font_size }}px;
+  --page-width: {{ settings.page_width }}px;
+  --radius: {% if settings.square_corners %}0px{% else %}8px{% endif %};
+}

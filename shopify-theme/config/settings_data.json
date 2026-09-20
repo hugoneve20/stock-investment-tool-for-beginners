@@ -1,0 +1,41 @@
+{
+  "current": {
+    "color_background": "#ffffff",
+    "color_text": "#000000",
+    "color_muted": "#5a5a5a",
+    "color_accent": "#0066cc",
+    "color_surface": "#f9f9f9",
+    "color_border": "#000000",
+    "heading_font": "merriweather_n4",
+    "body_font": "lato_n4",
+    "base_font_size": 16,
+    "page_width": 1200,
+    "square_corners": true,
+    "show_cart_note": true,
+    "show_vendor": false,
+    "risk_disclaimer": "Capital at risk. This site is for educational purposes only and does not constitute financial advice. Past performance is not a reliable indicator of future results. Always do your own research and consider speaking to a regulated financial adviser.",
+    "sections": {}
+  },
+  "presets": {
+    "Editorial": {
+      "color_background": "#ffffff",
+      "color_text": "#000000",
+      "color_muted": "#5a5a5a",
+      "color_accent": "#0066cc",
+      "color_surface": "#f9f9f9",
+      "color_border": "#000000",
+      "heading_font": "merriweather_n4",
+      "body_font": "lato_n4"
+    },
+    "Midnight": {
+      "color_background": "#0d0d0d",
+      "color_text": "#f5f5f5",
+      "color_muted": "#a0a0a0",
+      "color_accent": "#c9a227",
+      "color_surface": "#1a1a1a",
+      "color_border": "#c9a227",
+      "heading_font": "playfair_display_n4",
+      "body_font": "assistant_n4"
+    }
+  }
+}

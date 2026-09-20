@@ -1,0 +1,76 @@
+<div class="section">
+  <div class="page-width">
+    <div class="product">
+      <div class="product__media">
+        {%- if product.featured_image -%}
+          {%- assign featured_alt = product.featured_image.alt | default: product.title | escape -%}
+          {{ product.featured_image | image_url: width: 1200 | image_tag: alt: featured_alt, widths: '400, 800, 1200' }}
+        {%- else -%}
+          <div class="card__media"><span class="card__placeholder">{{ shop.name }}</span></div>
+        {%- endif -%}
+        {%- for image in product.images offset: 1 limit: 4 -%}
+          {%- assign image_alt = image.alt | default: product.title | escape -%}
+          {{ image | image_url: width: 800 | image_tag: alt: image_alt, loading: 'lazy' }}
+        {%- endfor -%}
+      </div>
+
+      <div class="product__details">
+        {%- if settings.show_vendor and product.vendor != blank -%}
+          <p class="eyebrow">{{ product.vendor }}</p>
+        {%- endif -%}
+        <h1>{{ product.title }}</h1>
+        <div class="product__price">{% render 'price', product: product %}</div>
+
+        {%- form 'product', product, class: 'product__form' -%}
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div class="field">
+                <label for="Option-{{ option.position }}">{{ option.name }}</label>
+                <select id="Option-{{ option.position }}" name="options[{{ option.name | escape }}]">
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>
+                      {{ value }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          <div class="field">
+            <label for="Quantity">Quantity</label>
+            <input id="Quantity" class="cart-quantity" type="number" name="quantity" value="1" min="1">
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn--full"
+            {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}>
+            {%- if product.selected_or_first_available_variant.available -%}
+              Add to cart
+            {%- else -%}
+              Sold out
+            {%- endif -%}
+          </button>
+        {%- endform -%}
+
+        <div class="rte">{{ product.description }}</div>
+
+        {%- if section.settings.show_disclaimer and settings.risk_disclaimer != blank -%}
+          <div class="product__meta">{{ settings.risk_disclaimer }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_disclaimer", "label": "Show risk disclaimer", "default": true }
+  ]
+}
+{% endschema %}

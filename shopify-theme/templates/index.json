@@ -1,0 +1,110 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "UK stock research, in plain English",
+        "heading": "Stop guessing which shares to buy",
+        "subheading": "A beginner-friendly screener that scores UK shares across seven financial metrics, plus guides that explain what each number actually means.",
+        "button_label": "Try the screener",
+        "button_link": "/pages/screener",
+        "button_label_2": "Browse guides",
+        "button_link_2": "/collections/all"
+      }
+    },
+    "features": {
+      "type": "feature-columns",
+      "blocks": {
+        "one": {
+          "type": "feature",
+          "settings": {
+            "icon": "📊",
+            "title": "Score any ticker",
+            "text": "Seven metrics — profitability, growth, balance sheet, cash flow, valuation, momentum and dividends — combined into one number."
+          }
+        },
+        "two": {
+          "type": "feature",
+          "settings": {
+            "icon": "🎯",
+            "title": "Three strategies",
+            "text": "The same company is weighted differently for a short-term trade, a long-term hold and a speculative position."
+          }
+        },
+        "three": {
+          "type": "feature",
+          "settings": {
+            "icon": "📚",
+            "title": "Explained, not assumed",
+            "text": "Every score opens into a breakdown that says what the metric measures and why it matters."
+          }
+        }
+      },
+      "block_order": ["one", "two", "three"],
+      "settings": { "heading": "How it works" }
+    },
+    "screener": {
+      "type": "stock-screener",
+      "settings": {
+        "eyebrow": "Investment intelligence",
+        "heading": "Screen UK shares in three strategies",
+        "min_score": 60,
+        "max_results": 5
+      }
+    },
+    "collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Shop",
+        "heading": "Guides, courses and toolkits",
+        "products_to_show": 4,
+        "show_view_all": true
+      }
+    },
+    "rich_text": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Built for people who are new to investing",
+        "text": "<p>Most stock tools assume you already know what a free cash flow yield is. This one doesn't. Every score comes with a plain-English explanation of what it measures and why it matters — so you learn the reasoning, not just the ranking.</p>",
+        "center": true
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "one": {
+          "type": "item",
+          "settings": {
+            "question": "Is this financial advice?",
+            "answer": "<p>No. Everything here is educational. We are not regulated to give personal recommendations, and nothing on this site takes your circumstances into account.</p>"
+          }
+        },
+        "two": {
+          "type": "item",
+          "settings": {
+            "question": "Where do the scores come from?",
+            "answer": "<p>Scores are calculated from financial metrics and weighted by strategy. The scores shown in the demo screener are illustrative sample data generated in your browser, not live market prices.</p>"
+          }
+        },
+        "three": {
+          "type": "item",
+          "settings": {
+            "question": "Which shares does it cover?",
+            "answer": "<p>Any London-listed ticker ending in .L, plus whichever tickers you add yourself. Your list is saved in your browser.</p>"
+          }
+        }
+      },
+      "block_order": ["one", "two", "three"],
+      "settings": { "heading": "Questions, answered" }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "The Monday briefing",
+        "subheading": "One email a week: what moved, what it means, and one company explained simply.",
+        "button_label": "Subscribe"
+      }
+    }
+  },
+  "order": ["hero", "features", "screener", "collection", "rich_text", "faq", "newsletter"]
+}

@@ -1,0 +1,36 @@
+<div class="section">
+  <div class="page-width">
+    <div class="article__body {% if section.settings.center %}text-center{% endif %}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2>{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      <div class="rte">{{ section.settings.text }}</div>
+      {%- if section.settings.button_label != blank -%}
+        <p><a class="btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Rich text",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Built for people who are new to investing" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Most stock tools assume you already know what a free cash flow yield is. This one doesn't. Every score comes with a plain-English explanation of what it measures and why it matters.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "center", "label": "Centre the text", "default": true }
+  ],
+  "presets": [{ "name": "Rich text" }]
+}
+{% endschema %}

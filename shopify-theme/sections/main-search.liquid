@@ -1,0 +1,38 @@
+<div class="section">
+  <div class="page-width">
+    <h1 class="text-center">Search</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="screener__controls">
+      <label class="visually-hidden" for="SearchInput">Search</label>
+      <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products and guides">
+      <button type="submit" class="btn">Search</button>
+    </form>
+
+    {%- if search.performed -%}
+      <p class="text-center screener__hint">{{ search.results_count }} results for &ldquo;{{ search.terms | escape }}&rdquo;</p>
+
+      {%- paginate search.results by 12 -%}
+        <ul class="product-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- else -%}
+              <li class="card">
+                <div class="card__body">
+                  <p class="card__vendor">{{ item.object_type }}</p>
+                  <h3 class="card__title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+                  <p>{{ item.content | default: item.excerpt | strip_html | truncate: 140 }}</p>
+                </div>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

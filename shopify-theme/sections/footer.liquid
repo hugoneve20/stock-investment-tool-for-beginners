@@ -1,0 +1,102 @@
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__grid">
+      {%- for block in section.blocks -%}
+        <div class="footer__block" {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              <h4>{{ block.settings.heading }}</h4>
+              <ul>
+                {%- for link in block.settings.menu.links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- when 'text' -%}
+              <h4>{{ block.settings.heading }}</h4>
+              <div class="rte">{{ block.settings.text }}</div>
+            {%- when 'newsletter' -%}
+              <h4>{{ block.settings.heading }}</h4>
+              {%- form 'customer', class: 'footer__newsletter' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                {%- if form.posted_successfully? -%}
+                  <p>Thanks — check your inbox to confirm.</p>
+                {%- else -%}
+                  <div class="field">
+                    <label class="visually-hidden" for="FooterEmail">Email</label>
+                    <input
+                      id="FooterEmail"
+                      type="email"
+                      name="contact[email]"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required>
+                  </div>
+                  <button type="submit" class="btn btn--small">Subscribe</button>
+                {%- endif -%}
+              {%- endform -%}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if settings.risk_disclaimer != blank -%}
+      <div class="footer__disclaimer">
+        <strong>Risk warning.</strong> {{ settings.risk_disclaimer }}
+      </div>
+    {%- endif -%}
+
+    <div class="footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+      <span>
+        {%- if settings.social_twitter != blank -%}<a href="{{ settings.social_twitter }}">X</a> &nbsp;{%- endif -%}
+        {%- if settings.social_linkedin != blank -%}<a href="{{ settings.social_linkedin }}">LinkedIn</a> &nbsp;{%- endif -%}
+        {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}">YouTube</a> &nbsp;{%- endif -%}
+        {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}">Instagram</a>{%- endif -%}
+      </span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Explore" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "About" },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Plain-English stock research and screening tools for UK investors who are just getting started.</p>"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Weekly briefing" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "text" },
+      { "type": "menu" },
+      { "type": "newsletter" }
+    ]
+  }
+}
+{% endschema %}

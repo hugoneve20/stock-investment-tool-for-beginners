@@ -1,0 +1,15 @@
+<div class="section">
+  <div class="page-width">
+    <div class="article__body text-center">
+      <p class="eyebrow">{{ shop.name }}</p>
+      <h1>Gift card</h1>
+      <p class="product__price">{{ gift_card.initial_value | money }}</p>
+      {%- if gift_card.expired -%}
+        <p class="form-status form-status--error">This gift card has expired.</p>
+      {%- endif -%}
+      <p class="eyebrow">Gift card code</p>
+      <p><strong>{{ gift_card.code | format_code }}</strong></p>
+      <p><a class="btn" href="{{ shop.url }}">Start shopping</a></p>
+    </div>
+  </div>
+</div>

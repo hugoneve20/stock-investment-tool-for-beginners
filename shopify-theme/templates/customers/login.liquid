@@ -1,0 +1,35 @@
+<div class="section">
+  <div class="page-width">
+    <div class="article__body">
+      <h1>Log in</h1>
+      {%- form 'customer_login' -%}
+        {{ form.errors | default_errors }}
+        <div class="field">
+          <label for="CustomerEmail">Email</label>
+          <input id="CustomerEmail" type="email" name="customer[email]" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="CustomerPassword">Password</label>
+          <input id="CustomerPassword" type="password" name="customer[password]" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn">Log in</button>
+        <p><a href="{{ routes.account_register_url }}">Create an account</a></p>
+      {%- endform -%}
+
+      <div id="recover-password">
+        <h2>Reset your password</h2>
+        {%- form 'recover_customer_password' -%}
+          {{ form.errors | default_errors }}
+          {%- if form.posted_successfully? -%}
+            <p class="form-status">We've sent you an email with a reset link.</p>
+          {%- endif -%}
+          <div class="field">
+            <label for="RecoverEmail">Email</label>
+            <input id="RecoverEmail" type="email" name="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn--secondary">Send reset link</button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>

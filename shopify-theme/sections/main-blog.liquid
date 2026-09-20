@@ -1,0 +1,25 @@
+<div class="section">
+  <div class="page-width">
+    <h1 class="text-center">{{ blog.title }}</h1>
+
+    {%- paginate blog.articles by 9 -%}
+      <div class="article-list">
+        {%- for article in blog.articles -%}
+          <div class="article-card">
+            <p class="article-card__meta">{{ article.published_at | date: '%d %b %Y' }}</p>
+            <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+            <p>{{ article.excerpt_or_content | strip_html | truncate: 160 }}</p>
+            <a href="{{ article.url }}">Read more &rarr;</a>
+          </div>
+        {%- else -%}
+          <p class="screener__empty">No posts yet.</p>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Blog posts", "settings": [] }
+{% endschema %}

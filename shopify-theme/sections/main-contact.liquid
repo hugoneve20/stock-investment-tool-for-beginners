@@ -1,0 +1,35 @@
+<div class="section">
+  <div class="page-width">
+    <div class="article__body">
+      <h1>{{ page.title }}</h1>
+      <div class="rte">{{ page.content }}</div>
+
+      {%- form 'contact' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-status">Thanks — we'll come back to you by email.</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <p class="form-status form-status--error">Please check the highlighted fields and try again.</p>
+        {%- endif -%}
+
+        <div class="field">
+          <label for="ContactName">Name</label>
+          <input id="ContactName" type="text" name="contact[name]" value="{{ form.name }}" required>
+        </div>
+        <div class="field">
+          <label for="ContactEmail">Email</label>
+          <input id="ContactEmail" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="ContactMessage">Message</label>
+          <textarea id="ContactMessage" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="btn">Send</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Contact page", "settings": [] }
+{% endschema %}

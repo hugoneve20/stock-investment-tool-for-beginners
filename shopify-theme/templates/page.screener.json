@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": { "type": "main-page" },
+    "screener": {
+      "type": "stock-screener",
+      "settings": {
+        "eyebrow": "Live tool",
+        "heading": "The screener",
+        "subheading": "<p>Add any London-listed ticker to see how it ranks across all three strategies.</p>",
+        "min_score": 0,
+        "max_results": 10
+      }
+    }
+  },
+  "order": ["main", "screener"]
+}

@@ -1,0 +1,46 @@
+<div class="section">
+  <div class="page-width">
+    <article class="article__body">
+      <p class="eyebrow">{{ article.published_at | date: '%d %B %Y' }}{% if article.author != blank %} &middot; {{ article.author }}{% endif %}</p>
+      <h1>{{ article.title }}</h1>
+      {%- if article.image -%}
+        {%- assign article_alt = article.title | escape -%}
+        {{ article.image | image_url: width: 1200 | image_tag: alt: article_alt }}
+      {%- endif -%}
+      <div class="rte">{{ article.content }}</div>
+
+      {%- if blog.comments_enabled? -%}
+        <h2>Comments</h2>
+        {%- for comment in article.comments -%}
+          <div class="article-card">
+            <p class="article-card__meta">{{ comment.author }} &middot; {{ comment.created_at | date: '%d %b %Y' }}</p>
+            <div class="rte">{{ comment.content }}</div>
+          </div>
+        {%- endfor -%}
+
+        {%- form 'new_comment', article -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-status">Thanks — your comment has been submitted.</p>
+          {%- endif -%}
+          <div class="field">
+            <label for="CommentAuthor">Name</label>
+            <input id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required>
+          </div>
+          <div class="field">
+            <label for="CommentEmail">Email</label>
+            <input id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required>
+          </div>
+          <div class="field">
+            <label for="CommentBody">Comment</label>
+            <textarea id="CommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+          </div>
+          <button type="submit" class="btn">Post comment</button>
+        {%- endform -%}
+      {%- endif -%}
+    </article>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

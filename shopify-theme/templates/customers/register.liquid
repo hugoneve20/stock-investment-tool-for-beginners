@@ -1,0 +1,27 @@
+<div class="section">
+  <div class="page-width">
+    <div class="article__body">
+      <h1>Create an account</h1>
+      {%- form 'create_customer' -%}
+        {{ form.errors | default_errors }}
+        <div class="field">
+          <label for="FirstName">First name</label>
+          <input id="FirstName" type="text" name="customer[first_name]" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label for="LastName">Last name</label>
+          <input id="LastName" type="text" name="customer[last_name]" autocomplete="family-name">
+        </div>
+        <div class="field">
+          <label for="RegisterEmail">Email</label>
+          <input id="RegisterEmail" type="email" name="customer[email]" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="RegisterPassword">Password</label>
+          <input id="RegisterPassword" type="password" name="customer[password]" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn">Create account</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

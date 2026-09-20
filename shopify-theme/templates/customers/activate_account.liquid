@@ -1,0 +1,21 @@
+<div class="section">
+  <div class="page-width">
+    <div class="article__body">
+      <h1>Activate your account</h1>
+      <p>Create a password to activate your account.</p>
+      {%- form 'activate_customer_password' -%}
+        {{ form.errors | default_errors }}
+        <div class="field">
+          <label for="ActivatePassword">Password</label>
+          <input id="ActivatePassword" type="password" name="customer[password]" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label for="ActivatePasswordConfirm">Confirm password</label>
+          <input id="ActivatePasswordConfirm" type="password" name="customer[password_confirmation]" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn">Activate account</button>
+        <button type="submit" name="decline" class="btn btn--secondary">Decline invitation</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
